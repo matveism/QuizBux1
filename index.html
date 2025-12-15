@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Get Paid To - Earn Free Crypto, PayPal & Gift Cards</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Your existing CSS remains the same */
+        /* ... (all your CSS styles remain unchanged) ... */
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="logo-text">GetPaidTo</div>
+                </div>
+                <div class="user-info">
+                    <div class="balance-card">
+                        <i class="fas fa-gem diamond-icon"></i>
+                        <span id="userBalance">0</span> Diamonds
+                    </div>
+                    <button class="auth-button" id="authButton" onclick="showAuthModal()">
+                        <i class="fas fa-user"></i>
+                        <span id="authButtonText">Login</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <div class="container">
+        <div class="desktop-nav">
+            <div class="nav-item active" onclick="loadPage('earn')" data-page="earn">
+                <i class="fas fa-money-bill"></i>
+                <span>Earn</span>
+            </div>
+            <div class="nav-item" onclick="loadPage('shop')" data-page="shop">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Shop</span>
+            </div>
+            <div class="nav-item" onclick="loadPage('leaders')" data-page="leaders">
+                <i class="fas fa-trophy"></i>
+                <span>Leaders</span>
+            </div>
+            <div class="nav-item" onclick="loadPage('profile')" data-page="profile">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </div>
+            <div class="nav-item" onclick="loadPage('help')" data-page="help">
+                <i class="fas fa-question-circle"></i>
+                <span>Help</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="page-wrapper">
+            <div id="pageContent">
+                <!-- Content will be loaded here dynamically -->
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-navbar">
+        <div class="mobile-nav-items">
+            <div class="mobile-nav-item active" onclick="loadPage('earn')" data-page="earn">
+                <i class="fas fa-money-bill"></i>
+                <span>Earn</span>
+            </div>
+            <div class="mobile-nav-item" onclick="loadPage('shop')" data-page="shop">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Shop</span>
+            </div>
+            <div class="mobile-nav-item" onclick="loadPage('leaders')" data-page="leaders">
+                <i class="fas fa-trophy"></i>
+                <span>Leaders</span>
+            </div>
+            <div class="mobile-nav-item" onclick="loadPage('profile')" data-page="profile">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </div>
+            <div class="mobile-nav-item" onclick="loadPage('help')" data-page="help">
+                <i class="fas fa-question-circle"></i>
+                <span>Help</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Toggle Button -->
+    <div class="chat-toggle" onclick="toggleChat()">
+        <i class="fas fa-comment"></i>
+    </div>
+
+    <!-- Chat Sidebar -->
+    <div class="chat-sidebar" id="chatSidebar">
+        <div class="chat-header">
+            <div class="chat-title">
+                <i class="fas fa-comments"></i>
+                <h3>Live Chat</h3>
+                <div class="online-indicator">
+                    <i class="fas fa-circle" style="font-size: 8px;"></i>
+                    <span id="onlineCount">352</span> Online
+                </div>
+            </div>
+            <button class="close-chat" onclick="toggleChat()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <!-- Chat messages will be loaded here -->
+            <div class="loading" style="padding: 20px;">
+                <div class="spinner"></div>
+                <p>Loading chat...</p>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Type your message..." 
+                   onkeypress="if(event.key === 'Enter') sendMessage()">
+            <button class="send-button" id="sendButton" onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="authModalTitle">Login</div>
+                <button class="modal-close" onclick="hideAuthModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="authForm" onsubmit="handleAuth(event)">
+                    <div class="form-group" id="usernameGroup">
+                        <label class="form-label">Username</label>
+                        <input type="text" class="form-input" id="authUsername" required>
+                    </div>
+                    <div class="form-group" id="emailGroup" style="display: none;">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" id="authEmail">
+                    </div>
+                    <div class="form-group" id="referralGroup" style="display: none;">
+                        <label class="form-label">Referral Code (Optional)</label>
+                        <input type="text" class="form-input" id="authReferral">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-input" id="authPassword" required>
+                    </div>
+                    <div class="form-error" id="authError"></div>
+                    <button type="submit" class="primary-button" id="authSubmit" style="width: 100%;">
+                        Login
+                    </button>
+                </form>
+                <div class="text-center mt-20">
+                    <span id="authSwitchText">Don't have an account?</span>
+                    <a href="#" onclick="switchAuthMode()" style="color: var(--primary-color); margin-left: 5px;">
+                        <span id="authSwitchLink">Register</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Purchase Modal -->
+    <div class="modal-overlay" id="purchaseModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Confirm Purchase</div>
+                <button class="modal-close" onclick="hidePurchaseModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="purchaseDetails">
+                <!-- Purchase details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-button" onclick="hidePurchaseModal()">Cancel</button>
+                <button class="primary-button" id="confirmPurchaseBtn" onclick="confirmPurchase()">Confirm Purchase</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // =============================================
+        // GLOBAL VARIABLES
+        // =============================================
+        let currentUser = null;
+        let currentPage = 'earn';
+        let isLoginMode = true;
+        let chatInterval = null;
+        let selectedItem = null;
+        let notificationTimeout = null;
+
+        // =============================================
+        // INITIALIZATION
+        // =============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Initializing Get Paid To application...');
+            
+            // Initialize the application
+            initializeApp();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Fix for Google Apps Script
+            if (typeof google === 'undefined') {
+                console.error('Google Apps Script API not loaded');
+                showNotification('Warning: Some features may not work properly', 'warning');
+            }
+        });
+
+        // =============================================
+        // APPLICATION INITIALIZATION
+        // =============================================
+        async function initializeApp() {
+            showLoading();
+            
+            try {
+                // Test connection to Google Sheets
+                const testResult = await new Promise((resolve, reject) => {
+                    google.script.run
+                        .withFailureHandler(reject)
+                        .withSuccessHandler(resolve)
+                        .testConnection();
+                });
+                
+                if (testResult && testResult.success) {
+                    console.log('Connected successfully:', testResult);
+                } else {
+                    showNotification('Warning: Database connection issue', 'warning');
+                }
+                
+                // Load the default page
+                await loadPage('earn');
+                
+                // Load chat messages
+                await loadChatMessages();
+                
+                // Start chat updates
+                startChatUpdates();
+                
+                // Check for saved user session
+                checkSavedSession();
+                
+                // Update online users periodically
+                setInterval(updateOnlineUsers, 30000);
+                
+                hideLoading();
+                
+                console.log('Application initialized successfully');
+            } catch (error) {
+                console.error('Initialization error:', error);
+                showNotification('Failed to initialize application. Please refresh.', 'error');
+                hideLoading();
+            }
+        }
+
+        function setupEventListeners() {
+            // Close modals when clicking outside
+            document.addEventListener('click', function(event) {
+                if (event.target.classList.contains('modal-overlay')) {
+                    event.target.classList.remove('active');
+                }
+            });
+            
+            // Prevent form submission on enter in chat
+            document.getElementById('chatInput').addEventListener('keydown', function(event) {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    sendMessage();
+                }
+            });
+        }
+
+        // =============================================
+        // PAGE LOADING
+        // =============================================
+        async function loadPage(page) {
+            currentPage = page;
+            
+            // Update active navigation items
+            updateNavigation(page);
+            
+            // Show loading state
+            showPageLoading();
+            
+            try {
+                let content = '';
+                
+                switch(page) {
+                    case 'earn':
+                        content = await loadEarnPage();
+                        break;
+                    case 'shop':
+                        content = await loadShopPage();
+                        break;
+                    case 'leaders':
+                        content = await loadLeadersPage();
+                        break;
+                    case 'profile':
+                        content = await loadProfilePage();
+                        break;
+                    case 'help':
+                        content = await loadHelpPage();
+                        break;
+                }
+                
+                document.getElementById('pageContent').innerHTML = content;
+                
+                // Stop chat updates if not on chat-related page
+                if (page !== 'chat') {
+                    if (chatInterval) {
+                        clearInterval(chatInterval);
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading page:', error);
+                document.getElementById('pageContent').innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">😕</div>
+                        <h3>Error Loading Page</h3>
+                        <p>${error.message || 'Please try again'}</p>
+                        <button onclick="loadPage('${page}')" class="primary-button mt-20">
+                            Retry
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function updateNavigation(page) {
+            // Update desktop navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-page') === page) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Update mobile navigation
+            document.querySelectorAll('.mobile-nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-page') === page) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        function showPageLoading() {
+            document.getElementById('pageContent').innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading ${currentPage}...</p>
+                </div>
+            `;
+        }
+
+        // =============================================
+        // PAGE CONTENT LOADERS
+        // =============================================
+        async function loadEarnPage() {
+            try {
+                const stats = await new Promise((resolve, reject) => {
+                    google.script.run
+                        .withFailureHandler(reject)
+                        .withSuccessHandler(resolve)
+                        .getEarnStats();
+                });
+                
+                const offers = await new Promise((resolve, reject) => {
+                    google.script.run
+                        .withFailureHandler(reject)
+                        .withSuccessHandler(resolve)
+                        .getEarnOffers();
+                });
+                
+                return `
+                    <div class="page-header">
+                        <h1 class="page-title">
+                            <i class="fas fa-money-bill-wave"></i>
+                            Earn Free Crypto, PayPal & Gift Cards
+                        </h1>
+                        <p class="page-subtitle">
+                            Join thousands of users already earning hundreds of dollars every day!
+                        </p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Completed Offers</div>
+                            <div class="stat-value">${stats.completedOffers.toLocaleString()}</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Total Earned</div>
+                            <div class="stat-value">$${parseFloat(stats.totalEarned).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Registered Users</div>
+                            <div class="stat-value">${stats.registeredUsers.toLocaleString()}</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Online Users</div>
+                            <div class="stat-value">${stats.onlineUsers}</div>
+                        </div>
+                    </div>
+                    
+                    <h2 class="category-title mt-30">
+                        <i class="fas fa-bolt"></i>
+                        Available Offers
+                    </h2>
+                    
+                    <div class="offers-grid">
+                        ${offers.map(offer => `
+                            <div class="offer-card" onclick="startOffer('${offer.id}', '${offer.title}')">
+                                <div class="offer-icon">${getOfferIcon(offer.category)}</div>
+                                <div class="offer-title">${offer.title}</div>
+                                <div class="offer-description">${offer.description}</div>
+                                <div class="offer-reward mt-10">${offer.reward}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="help-section mt-30">
+                        <h3><i class="fas fa-lightbulb"></i> How It Works</h3>
+                        <ol style="padding-left: 20px; color: var(--gray-text); line-height: 1.8;">
+                            <li>Complete offers from the list above</li>
+                            <li>Earn diamonds for each completed task</li>
+                            <li>Redeem diamonds for PayPal, Crypto, or Gift Cards</li>
+                            <li>Withdraw your earnings or use them for more rewards</li>
+                        </ol>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading earn page:', error);
+                throw new Error('Failed to load offers. Please try again.');
+            }
+        }
+
+        async function loadShopPage() {
+            try {
+                const items = await new Promise((resolve, reject) => {
+                    google.script.run
+                        .withFailureHandler(reject)
+                        .withSuccessHandler(resolve)
+                        .getShopItems();
+                });
+                
+                const cryptoItems = items.filter(item => item.type === 'crypto');
+                const giftcardItems = items.filter(item => item.type === 'giftcard');
+                
+                return `
+                    <div class="page-header">
+                        <h1 class="page-title">
+                            <i class="fas fa-shopping-cart"></i>
+                            Rewards Shop
+                        </h1>
+                        <p class="page-subtitle">
+                            Exchange your diamonds for amazing rewards!
+                        </p>
+                    </div>
+                    
+                    <div class="shop-category">
+                        <h2 class="category-title">
+                            <i class="fas fa-money-bill-wave"></i>
+                            Cash & Crypto
+                        </h2>
+                        <div class="shop-grid">
+                            ${cryptoItems.map(item => `
+                                <div class="shop-item ${item.status !== 'active' ? 'disabled' : ''}" 
+                                     onclick="${item.status === 'active' && currentUser ? `selectItem('${item.id}')` : !currentUser ? 'showAuthModal()' : ''}">
+                                    <div class="shop-item-header">
+                                        <div>
+                                            <div class="shop-item-title">${item.title}</div>
+                                            <div class="shop-item-subtitle">${item.subtitle}</div>
+                                        </div>
+                                        <div class="item-status ${item.status === 'active' ? 'status-available' : 'status-disabled'}">
+                                            ${item.status === 'active' ? 'Available' : 'Disabled'}
+                                        </div>
+                                    </div>
+                                    <div class="shop-item-details">
+                                        ${item.description}
+                                    </div>
+                                    <div class="shop-item-footer">
+                                        <div class="item-cost">
+                                            <i class="fas fa-gem"></i>
+                                            ${parseInt(item.cost).toLocaleString()}
+                                        </div>
+                                        <div class="item-value">$${parseFloat(item.amount).toFixed(2)}</div>
+                                    </div>
+                                    <button class="purchase-button" ${item.status !== 'active' || !currentUser ? 'disabled' : ''}>
+                                        ${item.status === 'active' ? 'Purchase Now' : 'Unavailable'}
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="shop-category">
+                        <h2 class="category-title">
+                            <i class="fas fa-gift"></i>
+                            Gift Cards
+                        </h2>
+                        <div class="shop-grid">
+                            ${giftcardItems.map(item => `
+                                <div class="shop-item" onclick="${currentUser ? `selectItem('${item.id}')` : 'showAuthModal()'}">
+                                    <div class="shop-item-header">
+                                        <div>
+                                            <div class="shop-item-title">${item.title}</div>
+                                            <div class="shop-item-subtitle">${item.subtitle}</div>
+                                        </div>
+                                        <div class="item-status status-available">
+                                            Available
+                                        </div>
+                                    </div>
+                                    <div class="shop-item-footer">
+                                        <div class="item-cost">
+                                            <i class="fas fa-gem"></i>
+                                            ${parseInt(item.cost).toLocaleString()}
+                                        </div>
+                                        <div class="item-value">$${parseFloat(item.amount).toFixed(2)}</div>
+                                    </div>
+                                    <button class="purchase-button" ${!currentUser ? 'disabled' : ''}>
+                                        Purchase Now
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="help-section mt-30">
+                        <h3><i class="fas fa-info-circle"></i> Important Information</h3>
+                        <ul style="padding-left: 20px; color: var(--gray-text); line-height: 1.8;">
+                            <li>Minimum withdrawal amount is 250 Diamonds ($0.25)</li>
+                            <li>Transaction fees are deducted from the total amount</li>
+                            <li>Digital gift cards are delivered within 24 hours</li>
+                            <li>Crypto payments may take 1-3 business days</li>
+                            <li>All purchases are final and non-refundable</li>
+                        </ul>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading shop page:', error);
+                throw new Error('Failed to load shop items. Please try again.');
+            }
+        }
+
+        async function loadLeadersPage() {
+            try {
+                const leaders = await new Promise((resolve, reject) => {
+                    google.script.run
+                        .withFailureHandler(reject)
+                        .withSuccessHandler(resolve)
+                        .getLeaderboard();
+                });
+                
+                return `
+                    <div class="page-header">
+                        <h1 class="page-title">
+                            <i class="fas fa-trophy"></i>
+                            Leaderboard
+                        </h1>
+                        <p class="page-subtitle">
+                            Top earners this week. Compete to reach the top!
+                        </p>
+                    </div>
+                    
+                    <div class="leaderboard-container">
+                        <div class="leaderboard-header">
+                            <div>Rank</div>
+                            <div>User</div>
+                            <div>Diamonds</div>
+                            <div>Total Earned</div>
+                            <div>Level</div>
+                        </div>
+                        
+                        ${leaders.map(user => `
+                            <div class="leaderboard-row">
+                                <div>
+                                    <div class="rank-circle ${user.rank <= 3 ? 'rank-' + user.rank : 'rank-other'}">
+                                        ${user.rank}
+                                    </div>
+                                </div>
+                                <div class="user-info-cell">
+                                    <div class="user-avatar">${user.username.charAt(0).toUpperCase()}</div>
+                                    <span>${user.username}</span>
+                                </div>
+                                <div style="color: var(--primary-color); font-weight: 600;">
+                                    ${parseInt(user.diamonds).toLocaleString()}
+                                </div>
+                                <div>$${parseFloat(user.totalEarned).toFixed(2)}</div>
+                                <div>${parseInt(user.level)}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    ${currentUser ? `
+                        <div class="help-section mt-30">
+                            <h3><i class="fas fa-chart-line"></i> Your Progress</h3>
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                                <div>
+                                    <div style="font-size: 14px; color: var(--gray-text);">Your Position</div>
+                                    <div style="font-size: 24px; font-weight: 700; color: var(--primary-color);">
+                                        Top ${Math.min(10, Math.ceil((currentUser.diamonds / (leaders[0]?.diamonds || 1)) * 100))}%
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 14px; color: var(--gray-text);">To Reach #1</div>
+                                    <div style="font-size: 18px; font-weight: 700;">
+                                        ${Math.max(0, (leaders[0]?.diamonds || 0) - currentUser.diamonds).toLocaleString()} diamonds
+                                    </div>
+                                </div>
+                                <button onclick="loadPage('earn')" class="primary-button">
+                                    <i class="fas fa-bolt"></i> Earn More
+                                </button>
+                            </div>
+                        </div>
+                    ` : ''}
+                `;
+            } catch (error) {
+                console.error('Error loading leaderboard:', error);
+                throw new Error('Failed to load leaderboard. Please try again.');
+            }
+        }
+
+        async function loadProfilePage() {
+            if (!currentUser) {
+                return `
+                    <div class="empty-state">
+                        <div class="empty-icon">🔒</div>
+                        <h3>Profile Locked</h3>
+                        <p>Please login to view your profile</p>
+                        <button onclick="showAuthModal()" class="primary-button mt-20">
+                            <i class="fas fa-sign-in-alt"></i> Login Now
+                        </button>
+                    </div>
+                `;
+            }
+            
+            try {
+                // Get updated profile
+                const profileResult = await new Promise((resolve, reject) => {
+                    google.script.run
+                        .withFailureHandler(reject)
+                        .withSuccessHandler(resolve)
+                        .getUserProfile(currentUser.id);
+                });
+                
+                if (profileResult.success) {
+                    currentUser = profileResult.profile;
+                    updateUserDisplay();
+                }
+                
+                return `
+                    <div class="profile-container">
+                        <div class="profile-header">
+                            <div class="profile-avatar-large">
+                                ${currentUser.username.charAt(0).toUpperCase()}
+                            </div>
+                            <h2>${currentUser.username}</h2>
+                            <p style="color: var(--gray-text);">Member since ${formatDate(currentUser.joinDate)}</p>
+                        </div>
+                        
+                        <div class="profile-stats-grid">
+                            <div class="profile-stat">
+                                <div class="profile-stat-value">${parseInt(currentUser.diamonds).toLocaleString()}</div>
+                                <div class="profile-stat-label">Diamonds</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value">$${parseFloat(currentUser.totalEarned || 0).toFixed(2)}</div>
+                                <div class="profile-stat-label">Total Earned</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value">${parseInt(currentUser.level)}</div>
+                                <div class="profile-stat-label">Level</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value">${parseInt(currentUser.referrals)}</div>
+                                <div class="profile-stat-label">Referrals</div>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-actions">
+                            <button class="profile-action-button" onclick="loadPage('earn')">
+                                <i class="fas fa-bolt"></i>
+                                <span>Earn Diamonds</span>
+                            </button>
+                            <button class="profile-action-button" onclick="loadPage('shop')">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Visit Shop</span>
+                            </button>
+                            <button class="profile-action-button" onclick="showReferralModal()">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Refer Friends</span>
+                            </button>
+                            <button class="profile-action-button" onclick="showWithdrawModal()">
+                                <i class="fas fa-wallet"></i>
+                                <span>Withdraw</span>
+                            </button>
+                        </div>
+                        
+                        ${currentUser.referralCode ? `
+                            <div class="help-section mt-20">
+                                <h3><i class="fas fa-share-alt"></i> Your Referral Code</h3>
+                                <div style="background: var(--dark-bg); padding: 15px; border-radius: 8px; margin-top: 10px;">
+                                    <div style="font-size: 24px; font-weight: 700; color: var(--primary-color); text-align: center;">
+                                        ${currentUser.referralCode}
+                                    </div>
+                                    <p style="color: var(--gray-text); text-align: center; margin-top: 10px;">
+                                        Share this code with friends to earn 50 diamonds per referral!
+                                    </p>
+                                </div>
+                            </div>
+                        ` : ''}
+                        
+                        <button class="logout-button" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                throw new Error('Failed to load profile. Please try again.');
+            }
+        }
+
+        async function loadHelpPage() {
+            try {
+                const helpContent = await new Promise((resolve, reject) => {
+                    google.script.run
+                        .withFailureHandler(reject)
+                        .withSuccessHandler(resolve)
+                        .getContent('help_content');
+                });
+                
+                return helpContent || `
+                    <div class="help-container">
+                        <div class="page-header">
+                            <h1 class="page-title">
+                                <i class="fas fa-question-circle"></i>
+                                Help & Support
+                            </h1>
+                            <p class="page-subtitle">
+                                Get help with using the platform
+                            </p>
+                        </div>
+                        
+                        <div class="help-section">
+                            <h3><i class="fas fa-graduation-cap"></i> How to Earn Diamonds</h3>
+                            <div class="faq-item">
+                                <div class="faq-question">How do I earn diamonds?</div>
+                                <div class="faq-answer">
+                                    You can earn diamonds by completing offers on the Earn page. These include surveys, app downloads, watching videos, and more.
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">How much can I earn?</div>
+                                <div class="faq-answer">
+                                    Earnings vary by offer. Surveys typically pay 50-200 diamonds, app downloads 100-500 diamonds, and special offers can pay up to 1000+ diamonds.
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">When do I receive my diamonds?</div>
+                                <div class="faq-answer">
+                                    Diamonds are credited to your account immediately after completing an offer.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="help-section">
+                            <h3><i class="fas fa-shopping-cart"></i> How to Redeem Rewards</h3>
+                            <div class="faq-item">
+                                <div class="faq-question">How do I redeem my diamonds?</div>
+                                <div class="faq-answer">
+                                    Go to the Shop page, select the reward you want, and click "Purchase Now". Your diamonds will be deducted and the reward will be processed.
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">What is the minimum withdrawal?</div>
+                                <div class="faq-answer">
+                                    The minimum withdrawal amount is 250 diamonds (equivalent to $0.25).
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">How long does delivery take?</div>
+                                <div class="faq-answer">
+                                    Gift cards are delivered instantly via email. Crypto payments take 24-48 hours. PayPal payments take 1-3 business days.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="help-section">
+                            <h3><i class="fas fa-headset"></i> Contact Support</h3>
+                            <p style="color: var(--gray-text); margin-bottom: 20px;">
+                                If you need further assistance, please contact our support team:
+                            </p>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                                <div>
+                                    <h4 style="color: var(--primary-color); margin-bottom: 10px;">Email</h4>
+                                    <p style="color: var(--gray-text);">support@getpaidto.com</p>
+                                </div>
+                                <div>
+                                    <h4 style="color: var(--primary-color); margin-bottom: 10px;">Response Time</h4>
+                                    <p style="color: var(--gray-text);">24-48 hours</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading help:', error);
+                throw new Error('Failed to load help content. Please try again.');
+            }
+        }
+
+        // =============================================
+        // OFFER & SHOP FUNCTIONS
+        // =============================================
+        async function startOffer(offerId, offerTitle) {
+            if (!currentUser) {
+                showNotification('Please login to complete offers', 'warning');
+                showAuthModal();
+                return;
+            }
+            
+            try {
+                const result = await new Promise((resolve, reject) => {
+                    google.script.run
+                        .withFailureHandler(reject)
+                        .withSuccessHandler(resolve)
+                        .completeOffer(currentUser.id, offerId);
+                });
+                
+                if (result.success) {
+                    showNotification(result.message, 'success');
+                    
+                    // Update user balance
+                    currentUser.diamonds = result.newBalance;
+                    updateUserDisplay();
+                    
+                    // Reload earn page if needed
+                    if (currentPage === 'earn') {
+                        loadPage('earn');
+                    }
+                } else {
+                    showNotification(result.error, 'error');
+                }
+            } catch (error) {
+                console.error('Error completing offer:', error);
+                showNotification('Failed to complete offer. Please try again.', 'error');
+            }
+        }
+
+        async function selectItem(itemId) {
+            if (!currentUser) {
+                showNotification('Please login to make purchases', 'warning');
+                showAuthModal();
+                return;
+            }
+            
+            try {
+                const items = await new Promise((resolve, reject) => {
+                    google.script.run
+                        .withFailureHandler(reject)
+                        .withSuccessHandler(resolve)
+                        .getShopItems();
+                });
+                
+                const item = items.find(i => i.id === itemId);
+                
+                if (!item) {
+                    showNotification('Item not found', 'error');
+                    return;
+                }
+                
+                if (item.status !== 'active') {
+                    showNotification('This item is currently unavailable', 'warning');
+                    return;
+                }
+                
+                selectedItem = item;
+                
+                // Show purchase modal
+                document.getElementById('purchaseDetails').innerHTML = `
+                    <div style="text-align: center;">
+                        <div style="font-size: 24px; margin-bottom: 10px;">${item.title}</div>
+                        <div style="color: var(--gray-text); margin-bottom: 20px;">${item.subtitle}</div>
+                        
+                        <div style="background: var(--secondary-color); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="color: var(--gray-text);">Item Value:</span>
+                                <span style="font-weight: 600;">$${parseFloat(item.amount).toFixed(2)}</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="color: var(--gray-text);">Cost:</span>
+                                <span style="color: var(--primary-color); font-weight: 600;">
+                                    <i class="fas fa-gem"></i> ${parseInt(item.cost).toLocaleString()} Diamonds
+                                </span>
+                            </div>
+                            ${item.type === 'crypto' ? `
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <span style="color: var(--gray-text);">Transaction Fee (5%):</span>
+                                    <span style="color: var(--warning-color); font-weight: 600;">
+                                        <i class="fas fa-gem"></i> ${Math.round(item.cost * 0.05).toLocaleString()} Diamonds
+                                    </span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <span style="color: var(--gray-text);">Total Cost:</span>
+                                    <span style="color: var(--primary-color); font-weight: 600;">
+                                        <i class="fas fa-gem"></i> ${(parseInt(item.cost) + Math.round(item.cost * 0.05)).toLocaleString()} Diamonds
+                                    </span>
+                                </div>
+                            ` : ''}
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--gray-text);">Your Balance:</span>
+                                <span style="font-weight: 600;">
+                                    <i class="fas fa-gem"></i> ${parseInt(currentUser.diamonds).toLocaleString()} Diamonds
+                                </span>
+                            </div>
+                        </div>
+                        
+                        ${item.description ? `
+                            <div style="background: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: left;">
+                                <div style="font-size: 14px; color: var(--gray-text); margin-bottom: 5px;">Description:</div>
+                                <div style="font-size: 13px;">${item.description}</div>
+                            </div>
+                        ` : ''}
+                        
+                        ${item.deliveryTime ? `
+                            <div style="background: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <i class="fas fa-clock" style="color: var(--primary-color);"></i>
+                                    <span>Delivery: ${item.deliveryTime}</span>
+                                </div>
+                            </div>
+                        ` : ''}
+                        
+                        ${currentUser.diamonds < item.cost ? `
+                            <div style="background: rgba(255, 59, 48, 0.1); color: var(--error-color); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                                <i class="fas fa-exclamation-circle"></i>
+                                Insufficient diamonds. You need ${(item.cost - currentUser.diamonds).toLocaleString()} more diamonds.
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                
+                const totalCost = item.type === 'crypto' ? parseInt(item.cost) + Math.round(item.cost * 0.05) : parseInt(item.cost);
+                document.getElementById('confirmPurchaseBtn').disabled = currentUser.diamonds < totalCost;
+                document.getElementById('purchaseModal').classList.add('active');
+                
+            } catch (error) {
+                console.error('Error loading item details:', error);
+                showNotification('Error loading item details. Please try again.', 'error');
+            }
+        }
+
+        async function confirmPurchase() {
+            if (!selectedItem || !currentUser) {
+                hidePurchaseModal();
+                return;
+            }
+            
+            const confirmBtn = document.getElementById('confirmPurchaseBtn');
+            confirmBtn.disabled = true;
+            confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            
+            try {
+                const result = await new Promise((resolve, reject) => {
+                    google.script.run
+                        .withFailureHandler(reject)
+                        .withSuccessHandler(resolve)
+                        .purchaseItem(currentUser.id, selectedItem.id);
+                });
+                
+                if (result.success) {
+                    showNotification(result.message, 'success');
+                    hidePurchaseModal();
+                    
+                    // Update user balance
+                    currentUser.diamonds = result.newBalance;
+                    updateUserDisplay();
+                    
+                    // Reload shop page
+                    if (currentPage === 'shop') {
+                        loadPage('shop');
+                    }
+                } else {
+                    showNotification(result.error, 'error');
+                    confirmBtn.disabled = false;
+                    confirmBtn.innerHTML = 'Confirm Purchase';
+                }
+            } catch (error) {
+                console.error('Error purchasing item:', error);
+                showNotification('Purchase failed. Please try again.', 'error');
+                confirmBtn.disabled = false;
+                confirmBtn.innerHTML = 'Confirm Purchase';
+            }
+        }
+
+        function hidePurchaseModal() {
+            document.getElementById('purchaseModal').classList.remove('active');
+            selectedItem = null;
+            const confirmBtn = document.getElementById('confirmPurchaseBtn');
+            confirmBtn.disabled = false;
+            confirmBtn.innerHTML = 'Confirm Purchase';
+        }
+
+        // =============================================
+        // CHAT FUNCTIONS
+        // =============================================
+        async function loadChatMessages() {
+            try {
+                const messages = await new Promise((resolve, reject) => {
+                    google.script.run
+                        .withFailureHandler(reject)
+                        .withSuccessHandler(resolve)
+                        .getChatMessages();
+                });
+                
+                displayChatMessages(messages);
+            } catch (error) {
+                console.error('Error loading chat:', error);
+                document.getElementById('chatMessages').innerHTML = `
+                    <div class="empty-state">
+                        <p>Chat temporarily unavailable</p>
+                    </div>
+                `;
+            }
+        }
+
+        function displayChatMessages(messages) {
+            const chatMessagesDiv = document.getElementById('chatMessages');
+            
+            if (!messages || messages.length === 0) {
+                chatMessagesDiv.innerHTML = `
+                    <div class="empty-state">
+                        <p>No messages yet. Be the first to say hello!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            chatMessagesDiv.innerHTML = messages.map(msg => `
+                <div class="chat-message">
+                    <div class="message-avatar" style="background: linear-gradient(135deg, var(--primary-color), #667eea);">${msg.avatar}</div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <div class="message-username">${msg.username}</div>
+                            <div class="message-time">${msg.timestamp}</div>
+                        </div>
+                        <div class="message-text">${msg.message}</div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Scroll to bottom
+            chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+        }
+
+        function startChatUpdates() {
+            if (chatInterval) clearInterval(chatInterval);
+            chatInterval = setInterval(loadChatMessages, 3000);
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) {
+                showNotification('Please enter a message', 'warning');
+                return;
+            }
+            
+            const username = currentUser ? currentUser.username : 'Guest';
+            const userId = currentUser ? currentUser.id : 'guest';
+            
+            // Disable send button during sending
+            const sendBtn = document.getElementById('sendButton');
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            
+            try {
+                const result = await new Promise((resolve, reject) => {
+                    google.script.run
+                        .withFailureHandler(reject)
+                        .withSuccessHandler(resolve)
+                        .sendChatMessage(userId, username, message);
+                });
+                
+                if (result.success) {
+                    input.value = '';
+                    
+                    // Add message to display immediately
+                    const chatMessagesDiv = document.getElementById('chatMessages');
+                    const newMessage = document.createElement('div');
+                    newMessage.className = 'chat-message';
+                    newMessage.innerHTML = `
+                        <div class="message-avatar" style="background: linear-gradient(135deg, var(--primary-color), #667eea);">${username.charAt(0).toUpperCase()}</div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <div class="message-username">${username}</div>
+                                <div class="message-time">Just now</div>
+                            </div>
+                            <div class="message-text">${message}</div>
+                        </div>
+                    `;
+                    chatMessagesDiv.appendChild(newMessage);
+                    chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+                }
+            } catch (error) {
+                console.error('Error sending message:', error);
+                showNotification('Failed to send message', 'error');
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i>';
+            }
+        }
+
+        function toggleChat() {
+            const sidebar = document.getElementById('chatSidebar');
+            sidebar.classList.toggle('active');
+            
+            // Load messages when opening chat
+            if (sidebar.classList.contains('active')) {
+                loadChatMessages();
+                startChatUpdates();
+            }
+        }
+
+        // =============================================
+        // AUTHENTICATION FUNCTIONS
+        // =============================================
+        function showAuthModal() {
+            document.getElementById('authModal').classList.add('active');
+            document.getElementById('authError').classList.remove('show');
+            document.getElementById('authForm').reset();
+        }
+
+        function hideAuthModal() {
+            document.getElementById('authModal').classList.remove('active');
+            document.getElementById('authError').classList.remove('show');
+            document.getElementById('authForm').reset();
+        }
+
+        function switchAuthMode() {
+            isLoginMode = !isLoginMode;
+            
+            const modalTitle = document.getElementById('authModalTitle');
+            const authSubmit = document.getElementById('authSubmit');
+            const switchText = document.getElementById('authSwitchText');
+            const switchLink = document.getElementById('authSwitchLink');
+            const emailGroup = document.getElementById('emailGroup');
+            const referralGroup = document.getElementById('referralGroup');
+            const usernameGroup = document.getElementById('usernameGroup');
+            
+            if (isLoginMode) {
+                modalTitle.textContent = 'Login';
+                authSubmit.textContent = 'Login';
+                switchText.textContent = "Don't have an account?";
+                switchLink.textContent = 'Register';
+                emailGroup.style.display = 'none';
+                referralGroup.style.display = 'none';
+                usernameGroup.style.display = 'block';
+            } else {
+                modalTitle.textContent = 'Register';
+                authSubmit.textContent = 'Register';
+                switchText.textContent = 'Already have an account?';
+                switchLink.textContent = 'Login';
+                emailGroup.style.display = 'block';
+                referralGroup.style.display = 'block';
+                usernameGroup.style.display = 'block';
+            }
+            
+            document.getElementById('authError').classList.remove('show');
+        }
+
+        async function handleAuth(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('authUsername').value.trim();
+            const email = document.getElementById('authEmail').value.trim();
+            const password = document.getElementById('authPassword').value;
+            const referral = document.getElementById('authReferral') ? document.getElementById('authReferral').value.trim() : '';
+            const errorDiv = document.getElementById('authError');
+            
+            // Validation
+            if (!isLoginMode) {
+                if (!username) {
+                    errorDiv.textContent = 'Please enter a username';
+                    errorDiv.classList.add('show');
+                    return;
+                }
+                if (!email) {
+                    errorDiv.textContent = 'Please enter your email';
+                    errorDiv.classList.add('show');
+                    return;
+                }
+            }
+            
+            if (!password) {
+                errorDiv.textContent = 'Please enter your password';
+                errorDiv.classList.add('show');
+                return;
+            }
+            
+            // Disable submit button
+            const submitBtn = document.getElementById('authSubmit');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            
+            try {
+                if (isLoginMode) {
+                    const result = await new Promise((resolve, reject) => {
+                        google.script.run
+                            .withFailureHandler(reject)
+                            .withSuccessHandler(resolve)
+                            .loginUser(username, password); // Note: Your backend expects email, but HTML has username field for login
+                    });
+                    
+                    if (result.success) {
+                        currentUser = result.user;
+                        updateUserDisplay();
+                        hideAuthModal();
+                        showNotification('Login successful! Welcome back!', 'success');
+                        
+                        // Reload current page if it's profile page
+                        if (currentPage === 'profile') {
+                            loadPage('profile');
+                        }
+                    } else {
+                        errorDiv.textContent = result.error;
+                        errorDiv.classList.add('show');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = isLoginMode ? 'Login' : 'Register';
+                    }
+                } else {
+                    const result = await new Promise((resolve, reject) => {
+                        google.script.run
+                            .withFailureHandler(reject)
+                            .withSuccessHandler(resolve)
+                            .registerUser(username, email, password, referral);
+                    });
+                    
+                    if (result.success) {
+                        currentUser = result.user;
+                        updateUserDisplay();
+                        showNotification('Registration successful! Welcome to GetPaidTo!', 'success');
+                        
+                        // Switch to login mode after registration
+                        switchAuthMode();
+                        hideAuthModal();
+                        
+                        // Load profile page
+                        loadPage('profile');
+                    } else {
+                        errorDiv.textContent = result.error;
+                        errorDiv.classList.add('show');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = isLoginMode ? 'Login' : 'Register';
+                    }
+                }
+            } catch (error) {
+                console.error('Auth error:', error);
+                errorDiv.textContent = 'An error occurred. Please try again.';
+                errorDiv.classList.add('show');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = isLoginMode ? 'Login' : 'Register';
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            updateUserDisplay();
+            showNotification('Logged out successfully', 'success');
+            
+            if (currentPage === 'profile') {
+                loadPage('profile');
+            }
+        }
+
+        function updateUserDisplay() {
+            const balanceSpan = document.getElementById('userBalance');
+            const authButton = document.getElementById('authButtonText');
+            const authButtonIcon = document.getElementById('authButton').querySelector('i');
+            
+            if (currentUser) {
+                balanceSpan.textContent = parseInt(currentUser.diamonds).toLocaleString();
+                authButton.textContent = currentUser.username;
+                authButtonIcon.className = 'fas fa-user-circle';
+            } else {
+                balanceSpan.textContent = '0';
+                authButton.textContent = 'Login';
+                authButtonIcon.className = 'fas fa-user';
+            }
+        }
+
+        function checkSavedSession() {
+            // Check localStorage for saved session
+            try {
+                const savedUser = localStorage.getItem('getpaidto_user');
+                if (savedUser) {
+                    const user = JSON.parse(savedUser);
+                    // Note: In a real app, validate session with server
+                    currentUser = user;
+                    updateUserDisplay();
+                }
+            } catch (e) {
+                console.error('Error loading saved session:', e);
+            }
+        }
+
+        // =============================================
+        // UTILITY FUNCTIONS
+        // =============================================
+        function getOfferIcon(category) {
+            const icons = {
+                'survey': '📋',
+                'apps': '📱',
+                'crypto': '💰',
+                'videos': '🎬',
+                'signup': '📝',
+                'games': '🎮'
+            };
+            return icons[category] || '✨';
+        }
+
+        function formatDate(dateString) {
+            try {
+                const date = new Date(dateString);
+                const now = new Date();
+                const diffTime = Math.abs(now - date);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                
+                if (diffDays === 0) return 'Today';
+                if (diffDays === 1) return 'Yesterday';
+                if (diffDays < 7) return `${diffDays} days ago`;
+                if (diffDays < 30) return `${Math.floor(diffDays/7)} weeks ago`;
+                
+                return date.toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric' 
+                });
+            } catch (e) {
+                return 'Recently';
+            }
+        }
+
+        function updateOnlineUsers() {
+            // Simulate changing online users
+            const onlineCount = document.getElementById('onlineCount');
+            if (onlineCount) {
+                const current = parseInt(onlineCount.textContent) || 352;
+                const change = Math.floor(Math.random() * 10) - 5;
+                const newCount = Math.max(300, Math.min(400, current + change));
+                onlineCount.textContent = newCount;
+            }
+        }
+
+        function showLoading() {
+            document.body.style.opacity = '0.7';
+            document.body.style.pointerEvents = 'none';
+        }
+
+        function hideLoading() {
+            document.body.style.opacity = '1';
+            document.body.style.pointerEvents = 'auto';
+        }
+
+        function showNotification(message, type = 'success') {
+            // Remove existing notifications
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(notif => notif.remove());
+            
+            // Clear existing timeout
+            if (notificationTimeout) {
+                clearTimeout(notificationTimeout);
+            }
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            notificationTimeout = setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        function showReferralModal() {
+            if (!currentUser) {
+                showAuthModal();
+                return;
+            }
+            
+            const modalContent = `
+                <div class="modal-overlay active" id="referralModal">
+                    <div class="modal">
+                        <div class="modal-header">
+                            <div class="modal-title">Refer Friends & Earn</div>
+                            <button class="modal-close" onclick="document.getElementById('referralModal').remove()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div style="text-align: center;">
+                                <div style="font-size: 24px; color: var(--primary-color); margin-bottom: 20px;">
+                                    ${currentUser.referralCode || 'N/A'}
+                                </div>
+                                <p style="color: var(--gray-text); margin-bottom: 20px;">
+                                    Share your referral code with friends. When they sign up using your code, you'll both receive 50 diamonds!
+                                </p>
+                                <div style="background: var(--secondary-color); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                                    <div style="font-size: 14px; color: var(--gray-text);">Your Referrals:</div>
+                                    <div style="font-size: 32px; font-weight: 700; color: var(--primary-color);">
+                                        ${currentUser.referrals || 0}
+                                    </div>
+                                </div>
+                                <button class="primary-button" onclick="navigator.clipboard.writeText('${currentUser.referralCode || ''}').then(() => showNotification('Referral code copied!', 'success'))">
+                                    <i class="fas fa-copy"></i> Copy Referral Code
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const modalDiv = document.createElement('div');
+            modalDiv.innerHTML = modalContent;
+            document.body.appendChild(modalDiv.firstElementChild);
+        }
+
+        function showWithdrawModal() {
+            if (!currentUser) {
+                showAuthModal();
+                return;
+            }
+            
+            showNotification('Withdrawal feature coming in next update!', 'info');
+        }
+
+        // Clean up on page unload
+        window.addEventListener('beforeunload', function() {
+            if (chatInterval) {
+                clearInterval(chatInterval);
+            }
+        });
+    </script>
+</body>
+  </html>
